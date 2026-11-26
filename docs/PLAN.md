@@ -114,3 +114,62 @@ the unchanged program, so the game's behaviour stays that of the original.
   the same widescreen pictures (3,200 frames).
 - Not done: cheats; widescreen for the full-screen pictures (menu, map), which are 320 wide by
   nature; key bindings for the gamepad.
+
+## 8. Launcher support (2026-11-26)
+
+The program was not changed for this: it already took the game folder as its only argument.
+
+- **RecompLauncher** (<https://recomplauncher.com>, `elripalda/RecompLauncher`) installs the
+  project from its GitHub release and reads `recomplauncher.json` from the top of the release
+  archive, next to the program (inside the wrapper folder `PreH2-<ver>-win64/`). The file names
+  the folder the player picks (proved by `PRE2.SQZ`), the start (`Prehistorik2.exe "<folder>"`),
+  the settings it shows (`Wide`, `FullScreen`, `Integer`, `Smooth`, `Crt` in the `[PreH2]` section
+  of `%APPDATA%\PreH2\PreH2.ini`), the saves (`%APPDATA%\PreH2\*.p2s`) and exit code 1 (game
+  files not found).
+- **sp00nznet's recomp-launcher** (`sp00nznet/recomp-launcher`) builds one installer per game from
+  `launcher/launcher.json`. The installer asks for the game folder, downloads the repository and
+  runs `launcher/setup.ps1` (Windows only, CRLF). The setup compiles nothing: it checks the game
+  folder, downloads the newest Windows release from GitHub (checked against GitHub's SHA-256),
+  unpacks it into `play\` and writes `Prehistorik 2 (recomp).cmd` in the repository's root.
+- `.github/workflows/installer.yml` calls sp00nznet's reusable workflow, pinned to commit
+  `005639c34bc2fc3096219fce2bd0a5ea13f8ac5b` (also given as `launcher-ref`). The job has
+  `if: github.repository == 'Buyukcaglar/PreH2'`, so it runs only in the public repository.
+  A push to `main` that changes `launcher/**` or the workflow builds the installer as a workflow
+  artifact. A pushed `v*` tag also attaches `PreH2-Installer-windows-x64.exe` and `SHA256SUMS.txt`
+  to that tag's release, and creates the release with generated notes if it does not exist yet.
+  So for a new version: create the GitHub release first, or edit the notes afterwards.
+- The project is not in sp00nznet's `catalog.json`; that would be a pull request to his repository.
+
+Rules for every release:
+
+- Every release archive carries `recomplauncher.json`. `package.cmd` copies it into the zip's
+  folder. A file that is only in the repository does nothing for players.
+- The release file name keeps `win64` (RecompLauncher picks the file by the word for the system;
+  `setup.ps1` looks for `PreH2-*-win64.zip`).
+- Keep in step, in the same release: a changed command line, a changed key or section of
+  `PreH2.ini`, a renamed program or a moved saves folder means editing `recomplauncher.json`; a
+  renamed release file (`$Asset`) or program (`$Program`) also means editing `launcher/setup.ps1`.
+
+Done to the current release: on 26 November 2026 the v1.1 zip was replaced in place (same tag, no
+rebuild) with the same three files plus `PreH2-1.1-win64/recomplauncher.json`.
+`PreH2-1.1-win64.zip` is now 623,126 bytes, SHA-256
+`02b162ba30e2b627ea986b76aa09cbb4ecd9b7206307c4bbf0abf2594bd0d8b6`.
+
+### Updating the public repository
+
+The public repository `Buyukcaglar/PreH2` is a separate export with its own history (one commit
+per published step, subjects like "PreH2 v1.1: ..."), not a push of the private history. Its tree
+is the private tree without `src/gen/gen_all.c`, and its `.gitignore` has the extra line
+`src/gen/gen_all.c`. To update it:
+
+1. Commit in the private repository (`Buyukcaglar/Prehistorik2`, branch `main`).
+2. In a clone of `PreH2`, extract the private tree over it and take the generated code out again:
+   `git -C C:\Projects\Prehistorik2 archive HEAD | tar -x -C <clone>`, then delete
+   `src/gen/gen_all.c` and `git checkout -- .gitignore`. A file deleted in the private repository
+   has to be deleted in the clone by hand.
+3. `git status` and `git diff --stat` must show only the intended files. `build.cmd`,
+   `package.cmd` and `launcher/setup.ps1` are CRLF in the working tree and LF in the repository
+   (`.gitattributes`); `git archive` writes them that way, so they must not show as changed.
+   `git ls-files src/gen` must not list `gen_all.c`, and no game file may be in the commit.
+4. One commit in the public style, with the author the public history uses (the GitHub noreply
+   address). Push `main`; for a new version, tag `vX.Y` there and attach the zip from `package.cmd`.

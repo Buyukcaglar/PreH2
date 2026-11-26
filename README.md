@@ -1,5 +1,7 @@
 # Prehistorik 2 64bit (PreH2) — v1.1
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A disassembly and static recompilation of the DOS game *Prehistorik 2* (Titus, 1993) into a
 native 64-bit program. The Windows x64 build is done. The macOS build comes later.
 
@@ -15,6 +17,22 @@ folder that holds `PRE2.SQZ` and its data files (in the CD version, the `PREH2` 
    line (`Prehistorik2.exe "D:\Games\PREH2"`), the saved setting, the exe's own folder or a `PREH2`
    folder next to it, and the current folder. If none of these has the files, a folder picker
    opens. The choice is saved in `%APPDATA%\PreH2\PreH2.ini`.
+
+### Through a launcher
+
+Two launchers can install and start the program. Neither contains or downloads the game: both
+ask for your own folder of the DOS game, the one that holds `PRE2.SQZ` (`PREH2` in the CD version).
+
+- **[RecompLauncher](https://recomplauncher.com)**: install PreH2 there, pick your game folder
+  once and press Play. It starts `Prehistorik2.exe "<folder>"`. Widescreen, full screen,
+  whole-number scaling, smooth picture and CRT scanlines show as settings on the game's page (the
+  launcher edits the same `%APPDATA%\PreH2\PreH2.ini` the program uses), and it backs up the
+  save states (`state1.p2s` to `state4.p2s`) from `%APPDATA%\PreH2`.
+- **[recomp-launcher](https://github.com/sp00nznet/recomp-launcher)** (sp00nznet): from the next
+  tagged version on, the release carries `PreH2-Installer-windows-x64.exe`. Until then, in a copy
+  of this repository, `powershell -ExecutionPolicy Bypass -File launcher\setup.ps1 -Game "<folder>"`
+  does the same by hand: it downloads the newest Windows release into `play\` and writes
+  `Prehistorik 2 (recomp).cmd`, which starts the program with your folder. Windows only.
 
 ### Keys
 
@@ -110,6 +128,9 @@ build.cmd game      rem only the game
 build.cmd private   rem build\private\Prehistorik2.exe with your game files inside (personal use only)
 package.cmd         rem dist\PreH2-1.1-win64.zip
 ```
+
+The zip holds `Prehistorik2.exe`, `README.md`, `LICENSE.txt` and `recomplauncher.json` (the file
+RecompLauncher reads; see [docs/PLAN.md](docs/PLAN.md), section 8).
 
 The recompiled game code (`src/gen/gen_all.c`) is a translation of the original program, so it
 is not published. Generate it from your own copy of the game (Python 3 and `capstone`):

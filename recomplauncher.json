@@ -1,0 +1,194 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Prehistorik 2 64bit (PreH2)",
+  "repo": "Buyukcaglar/PreH2",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your folder of the DOS game Prehistorik 2: the folder that holds PRE2.SQZ (PREH2 in the CD version).",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "file": "PRE2.SQZ"
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "Prehistorik2.exe"
+    ],
+    "args": [
+      "{input:game}"
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{config}/PreH2/PreH2.ini"
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{config}/PreH2/*.p2s"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{config}/PreH2"
+      }
+    ]
+  },
+  "settings": [
+    {
+      "id": "wide",
+      "label": "Widescreen",
+      "help": "Shows more of the level at the sides. The game itself plays the same.",
+      "choices": [
+        {
+          "label": "Off (4:3)",
+          "set": {
+            "PreH2/Wide": "320"
+          }
+        },
+        {
+          "label": "16:10",
+          "set": {
+            "PreH2/Wide": "384"
+          }
+        },
+        {
+          "label": "16:9",
+          "set": {
+            "PreH2/Wide": "428"
+          }
+        },
+        {
+          "label": "21:9",
+          "set": {
+            "PreH2/Wide": "560"
+          }
+        }
+      ],
+      "defaults": {
+        "PreH2/Wide": "320"
+      },
+      "group": "Picture"
+    },
+    {
+      "id": "fullscreen",
+      "label": "Full screen",
+      "help": "Starts in full screen instead of a window.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "PreH2/FullScreen": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "PreH2/FullScreen": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "PreH2/FullScreen": "0"
+      },
+      "group": "Picture"
+    },
+    {
+      "id": "integer",
+      "label": "Whole-number scaling",
+      "help": "Keeps every pixel the same size.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "PreH2/Integer": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "PreH2/Integer": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "PreH2/Integer": "0"
+      },
+      "group": "Picture"
+    },
+    {
+      "id": "smooth",
+      "label": "Smooth picture",
+      "help": "Softens the enlarged picture.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "PreH2/Smooth": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "PreH2/Smooth": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "PreH2/Smooth": "0"
+      },
+      "group": "Picture"
+    },
+    {
+      "id": "crt",
+      "label": "CRT scanlines",
+      "help": "Draws the picture with the lines of an old monitor.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "PreH2/Crt": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "PreH2/Crt": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "PreH2/Crt": "0"
+      },
+      "group": "Picture"
+    }
+  ],
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Save states",
+      "help": "Open the folder your save states and settings are in.",
+      "open": "saves"
+    }
+  ],
+  "exit_codes": {
+    "1": "It couldn't start: the game's files (PRE2.SQZ) weren't found. Pick your game folder again on the game's page."
+  },
+  "system": {
+    "windows": {
+      "version": "10"
+    }
+  }
+}
