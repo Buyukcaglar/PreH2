@@ -1,7 +1,5 @@
 # Prehistorik 2 64bit (PreH2) — v1.1
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
-
 A disassembly and static recompilation of the DOS game *Prehistorik 2* (Titus, 1993) into a
 native 64-bit program. The Windows x64 build is done. The macOS build comes later.
 
@@ -185,3 +183,5 @@ See [docs/PLAN.md](docs/PLAN.md) for the plan and the milestones.
 
 The port's own code is under the MIT licence ([LICENSE](LICENSE)). *Prehistorik 2*, its
 program and its data belong to their owners, and none of them are part of this repository.
+
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
