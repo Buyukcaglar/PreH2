@@ -1,0 +1,55 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Prehistorik 2",
+  "wikidata": "Q1093995",
+  "system": "PC (DOS)",
+  "type": "recomp",
+  "original": {
+    "revision": "DOS version (floppy or CD), the folder that holds PRE2.SQZ (PREH2 on the CD)"
+  },
+  "project": "Prehistorik 2 64bit (PreH2)",
+  "status": "released",
+  "targets": [
+    "Windows"
+  ],
+  "toolchain": "Own static recompiler (tools/p2rec.py, Capstone-based disassembly)",
+  "approach": "Recursive-descent disassembly of the 286 real-mode code segment, every basic block recompiled to a C function (4,769 blocks, 99.3 % of the segment), with a 286 interpreter as reference and fallback",
+  "maintainers": [
+    {
+      "name": "Onur BUYUKCAGLAR",
+      "link": "https://github.com/Buyukcaglar"
+    }
+  ],
+  "links": [
+    {
+      "label": "PlayPorted",
+      "url": "https://playported.com/ports/2623-prehistorik-2/"
+    },
+    {
+      "label": "RecompLauncher",
+      "url": "https://recomplauncher.com"
+    },
+    {
+      "label": "RecompStore developer page",
+      "url": "https://recompstore.com/dev/buyukcaglar"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "format": "RecompLauncher"
+    },
+    {
+      "path": "launcher/launcher.json",
+      "format": "sp00nznet recomp-launcher"
+    }
+  ],
+  "tags": [
+    "titus",
+    "platformer",
+    "dos",
+    "1993",
+    "static-recompilation"
+  ],
+  "notes": "v1.1: Windows x64; a macOS build is planned. Widescreen (16:10, 16:9, 21:9) and full screen options. The recompiled code is a translation of the game, so it is not published: it is generated from your own copy."
+}
